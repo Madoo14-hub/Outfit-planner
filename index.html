@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Outfit Planner - Dress Smart, Feel Confident</title>
+    <!-- External CSS link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SECTION 1: HEADER & NAVIGATION -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-shirt brand-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-top">Smart Outfit</span>
+                    <span class="logo-bottom">Planner</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="./index.html" class="nav-link active">Home</a>
+                <a href="./about.html" class="nav-link">About</a>
+                <a href="./gallery.html" class="nav-link">Gallery</a>
+                <a href="./contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-primary btn-icon-pack"><i class="fa-solid fa-wand-magic-sparkles"></i> Start Planning</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 2: HERO BANNER -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Dress Smart.<br>Feel <span class="highlight-text">Confident.</span></h1>
+                    <p class="hero-subtitle">Get personalized outfit ideas based on occasion, weather and your favorite color.</p>
+                    <button class="btn btn-primary"><i class="fa-solid fa-hanger"></i> Plan Your Outfit</button>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="hero-circle-bg"></div>
+                    <!-- Professional placeholder matching the color palette and vibe of ChatGPT Image Jun 26, 2026, 10_53_25 AM.png -->
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=600" alt="Smiling woman holding shopping bags" class="hero-img">
+                    <div class="decorative-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE PLANNER TOOL -->
+        <section class="planner-section">
+            <div class="planner-card">
+                <div class="planner-form-side">
+                    <h3 class="section-card-title">Plan Your Outfit</h3>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label><i class="fa-regular fa-calendar-days"></i> Occasion</label>
+                            <select>
+                                <option>Casual</option>
+                                <option>Formal</option>
+                                <option>Party</option>
+                                <option>Traditional</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-cloud-sun"></i> Weather</label>
+                            <select>
+                                <option>Sunny</option>
+                                <option>Rainy</option>
+                                <option>Cold</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-palette"></i> Favorite Color</label>
+                            <select>
+                                <option>Blue</option>
+                                <option>Black</option>
+                                <option>Red</option>
+                                <option>White</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full-width"><i class="fa-solid fa-wand-magic-sparkles"></i> Suggest Outfit</button>
+                </div>
+                <div class="planner-result-side">
+                    <div class="result-badge"><i class="fa-solid fa-sparkles"></i> Your Outfit Suggestion</div>
+                    <h4 class="result-title">T-Shirt + Jeans + Sneakers</h4>
+                    <p class="result-desc">Perfect for a casual day out in sunny weather.</p>
+                    <div class="color-match-tag">Color Match: <span>White Sneakers</span></div>
+                    <div class="outfit-preview-graphics">
+                        <div class="graphic-item item-blue"><i class="fa-solid fa-shirt"></i></div>
+                        <div class="graphic-item item-denim"><i class="fa-solid fa-socks"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: OUTFIT CATEGORIES EXPLORER -->
+        <section class="categories-section">
+            <h2 class="section-title">Explore Outfit Categories</h2>
+            <div class="categories-grid">
+                <!-- Card 1 -->
+                <div class="category-card item-casual">
+                    <div class="card-image-box">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=80&w=400" alt="Casual Look">
+                    </div>
+                    <div class="card-info">
+                        <h5><i class="fa-solid fa-shirt"></i> Casual</h5>
+                        <p>Comfortable & Trendy everyday looks.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="category-card item-formal">
+                    <div class="card-image-box">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=400" alt="Formal Look">
+                    </div>
+                    <div class="card-info">
+                        <h5><i class="fa-solid fa-briefcase"></i> Formal</h5>
+                        <p>Sharp & Stylish for work and meetings.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="category-card item-party">
+                    <div class="card-image-box">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=400" alt="Party Look">
+                    </div>
+                    <div class="card-info">
+                        <h5><i class="fa-solid fa-champagne-glasses"></i> Party</h5>
+                        <p>Stand out in style at any party.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="category-card item-traditional">
+                    <div class="card-image-box">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=400" alt="Traditional Look">
+                    </div>
+                    <div class="card-info">
+                        <h5><i class="fa-solid fa-leaf"></i> Traditional</h5>
+                        <p>Elegant looks for cultural occasions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: HOW IT WORKS -->
+        <section class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h4>Select Preferences</h4>
+                    <p>Input your occasion, forecast, and target color styles instantly.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h4>AI Generation</h4>
+                    <p>Our smart wardrobe algorithm curates the ideal color matches and layers.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h4>Step Out Confidently</h4>
+                    <p>Save your favorite sets or share your modern aesthetic with the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: THE WARDROBE TRENDS FEATURE -->
+        <section class="trends-banner">
+            <div class="trends-wrapper">
+                <div class="trends-img-side">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=600" alt="Trending Wardrobe">
+                </div>
+                <div class="trends-content-side">
+                    <span class="badge-mini">Summer Collection 2026</span>
+                    <h2>Sync with Live Global Fashion Visuals</h2>
+                    <p>Never run out of color coordination schemes. Keep up with curated lookbooks updating dynamically with your local climate conditions.</p>
+                    <a href="#" class="text-link">Explore the Trends Library <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: USER TESTIMONIALS -->
+        <section class="testimonials-section">
+            <h2 class="section-title">Loved by Fashion Enthusiasts</h2>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <p>"This app literally slashed my morning routine prep down by 15 minutes. Pure genius layout!"</p>
+                    <div class="user-meta"><strong>Sarah K.</strong> — Influencer</div>
+                </div>
+                <div class="testi-card">
+                    <p>"The color match rules are surprisingly precise. The recommendations look like an expert stylist arranged them."</p>
+                    <div class="user-meta"><strong>Marcus V.</strong> — Professional</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: NEWSLETTER / CALL TO ACTION -->
+        <section class="cta-newsletter">
+            <div class="cta-inner">
+                <h2>Ready to elevate your everyday look?</h2>
+                <p>Join over 50,000+ users transforming their digital styling routine.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button class="btn btn-dark">Subscribe Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION 9: COMPREHENSIVE FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Col 1: Brand Description -->
+            <div class="footer-col brand-col">
+                <div class="logo logo-white">
+                    <i class="fa-solid fa-shirt brand-icon"></i>
+                    <div class="logo-text">
+                        <span class="logo-top">Smart Outfit</span>
+                        <span class="logo-bottom">Planner</span>
+                    </div>
+                </div>
+                <p class="footer-desc">
+                    Your personal AI fashion consultant. Curating flawless color schemes, weather-ready styling combinations, and custom confidence metrics to ensure you look unmatched every day.
+                </p>
+            </div>
+
+            <!-- Col 2: Quick Links -->
+            <div class="footer-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home Portfolio</a></li>
+                    <li><a href="#">About Styling</a></li>
+                    <li><a href="#">Lookbook Gallery</a></li>
+                    <li><a href="#">Outfit Generator</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Address & Info -->
+            <div class="footer-col">
+                <h4 class="footer-title">Our Studio</h4>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-location-dot"></i> 742 Fashion Avenue, Suite 100, New York, NY 10018</li>
+                    <li><i class="fa-solid fa-envelope"></i> design@smartoutfitplanner.com</li>
+                    <li><i class="fa-solid fa-phone"></i> +1 (555) 839-2041</li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Social Media Connect -->
+            <div class="footer-col">
+                <h4 class="footer-title">Follow the Trend</h4>
+                <p class="social-text">Stay updated on fresh seasonal aesthetics via our handles:</p>
+                <div class="social-icons">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Smart Outfit Planner. All rights reserved. Made for professional styling interfaces.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

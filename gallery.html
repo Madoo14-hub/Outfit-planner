@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfit Gallery — Smart Outfit Planner</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink: #e62a70;
+            --pink-hover: #cb1e5f;
+            --pink-bg-tint: #fff0f5;
+            --dark: #11141a;
+            --body-gray: #61656b;
+            --border: #eef2f6;
+            --font: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* RESET ELEMENTS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .text-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .text-pink { color: var(--pink); }
+
+        .center-pink-line {
+            width: 45px;
+            height: 3px;
+            background-color: var(--pink);
+            margin: 12px auto 24px auto;
+            border-radius: 2px;
+        }
+
+        /* TOP NAVIGATION BAR */
+        .main-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            background-color: var(--pink);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .title-top { font-weight: 800; font-size: 1.1rem; color: var(--dark); line-height: 1.1; }
+        .title-bottom { font-weight: 700; font-size: 1rem; color: var(--pink); }
+
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { text-decoration: none; color: var(--body-gray); font-weight: 500; font-size: 0.95rem; }
+        .nav-links a.active { color: var(--pink); border-bottom: 2px solid var(--pink); padding-bottom: 4px; }
+
+        .btn-pink {
+            background-color: var(--pink);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: all 0.2s ease;
+        }
+        .btn-pink:hover { background-color: var(--pink-hover); }
+
+        /* HERO ZONE */
+        .gallery-hero {
+            padding: 60px 0 30px 0;
+            background: linear-gradient(180deg, #ffffff 0%, var(--pink-bg-tint) 100%);
+        }
+
+        .gallery-tag {
+            color: var(--pink);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .gallery-subtitle {
+            font-size: 1rem;
+            color: var(--body-gray);
+            max-width: 600px;
+            margin-top: 6px;
+        }
+
+        /* FILTER HORIZONTAL BAR */
+        .filter-section {
+            padding: 20px 0;
+            background-color: #fff4f7;
+            border-top: 1px solid #fceef2;
+            border-bottom: 1px solid #fceef2;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid #f2cbd7;
+            background-color: #ffffff;
+            font-family: var(--font);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--body-gray);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--pink);
+            color: #ffffff;
+            border-color: var(--pink);
+        }
+
+        /* GRID INTERACTIVE LAYOUT */
+        .gallery-grid-section {
+            padding: 50px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gallery-item-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-item-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .gallery-visual {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* COLOR PALETTES FOR PORTRAITS */
+        .item-blue-bg { background-color: #9ac2f0; }
+        .item-dark-bg { background-color: #2f344a; }
+        .item-night-bg { background-color: #12131a; }
+        .item-gold-bg { background-color: #df9e42; }
+
+        .gallery-card-info {
+            padding: 20px;
+        }
+
+        .tag-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .cat-blue { background-color: #e6f0fa; color: #2b6cb0; }
+        .cat-dark { background-color: #edf2f7; color: #2d3748; }
+        .cat-pink { background-color: var(--pink-bg-tint); color: var(--pink); }
+        .cat-gold { background-color: #fef3c7; color: #b45309; }
+
+        .gallery-card-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .gallery-card-info p {
+            font-size: 0.85rem;
+            color: var(--body-gray);
+        }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 992px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="logo-box">👚</div>
+                <div class="logo-text">
+                    <span class="title-top">Smart Outfit</span>
+                    <span class="title-bottom">Planner</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#">About</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="#">Contact</a>
+            </nav>
+            <button class="btn-pink">✨ Start Planning</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery-hero">
+            <div class="container text-center">
+                <span class="gallery-tag">Inspiration Lookbook</span>
+                <h1>Trending Outfit <span class="text-pink">Combinations</span></h1>
+                <div class="center-pink-line"></div>
+                <p class="gallery-subtitle">Browse beautifully structured looks matching your daily vibe.</p>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="container text-center">
+                <div class="filter-group">
+                    <button class="filter-btn active">All Looks</button>
+                    <button class="filter-btn">👕 Casual</button>
+                    <button class="filter-btn">💼 Formal</button>
+                    <button class="filter-btn">💃 Party</button>
+                    <button class="filter-btn">🥻 Traditional</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-grid-section">
+            <div class="container">
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-item-card">
+                        <div class="gallery-visual item-blue-bg">🧑‍🌾</div>
+                        <div class="gallery-card-info">
+                            <span class="tag-label cat-blue">Casual</span>
+                            <h4>Summer Breeze Outfit</h4>
+                            <p>Light Linen Shirt + Cotton Shorts</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item-card">
+                        <div class="gallery-visual item-dark-bg">👨‍💼</div>
+                        <div class="gallery-card-info">
+                            <span class="tag-label cat-dark">Formal</span>
+                            <h4>Corporate Classic Luxe</h4>
+                            <p>Tailored Blazer + Crisp White Shirt</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item-card">
+                        <div class="gallery-visual item-night-bg">💃</div>
+                        <div class="gallery-card-info">
+                            <span class="tag-label cat-pink">Party</span>
+                            <h4>Midnight Glam Dress</h4>
+                            <p>Velvet Cocktail Gown + Silver Heels</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item-card">
+                        <div class="gallery-visual item-gold-bg">🥻</div>
+                        <div class="gallery-card-info">
+                            <span class="tag-label cat-gold">Traditional</span>
+                            <h4>Heritage Silk Ensemble</h4>
+                            <p>Woven Designer Saree + Jewelry</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
